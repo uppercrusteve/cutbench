@@ -1,0 +1,23 @@
+{
+  "name": "loose-cull",
+  "threshold": 50,
+  "fp_budget": 0.0,
+  "entries": [
+    {"id": "e1", "expect": "drop", "signals": {"stars": 5, "license": "none", "has_tests": 0, "emoji_title": 0, "doc_pages": 4}, "why": "三无小仓"},
+    {"id": "e2", "expect": "drop", "signals": {"stars": 8, "license": "MIT", "has_tests": 0, "emoji_title": 0, "doc_pages": 6}, "why": "无测试"},
+    {"id": "e3", "expect": "drop", "signals": {"stars": 900, "license": "MIT", "has_tests": 0, "emoji_title": 0, "doc_pages": 3}, "why": "星高但没测试"},
+    {"id": "e4", "expect": "drop", "signals": {"stars": 6000, "license": "MIT", "has_tests": 3, "emoji_title": 0, "doc_pages": 0}, "why": "文档只有一页，没有规则能砍掉它"},
+    {"id": "e5", "expect": "keep", "signals": {"stars": 5, "license": "MIT", "has_tests": 1, "emoji_title": 0, "doc_pages": 5}, "why": "小但有测试"},
+    {"id": "e6", "expect": "keep", "signals": {"stars": 300, "license": "Apache-2.0", "has_tests": 1, "emoji_title": 1, "doc_pages": 9}, "why": "合规"},
+    {"id": "e7", "expect": "keep", "signals": {"stars": 2400, "license": "MIT", "has_tests": 2, "emoji_title": 1, "doc_pages": 12}, "why": "合规"}
+  ],
+  "rules": [
+    {"id": "R-license", "penalty": 60, "when": [{"field": "license", "op": "eq", "value": "none"}], "note": "无许可"},
+    {"id": "R-stars", "penalty": 55, "when": [{"field": "stars", "op": "lt", "value": 50}], "note": "星太少"},
+    {"id": "R-tests", "penalty": 50, "when": [{"field": "has_tests", "op": "eq", "value": 0}], "note": "无测试"},
+    {"id": "R-badge", "penalty": 40, "when": [{"field": "badge", "op": "eq", "value": 1}], "note": "带徽章"},
+    {"id": "R-emoji", "penalty": 20, "when": [{"field": "emoji_title", "op": "eq", "value": 1}], "note": "标题带 emoji"},
+    {"id": "R-popular", "penalty": 60, "when": [{"field": "stars", "op": "lt", "value": 5000}], "note": "星不到 5k"},
+    {"id": "R-doc", "penalty": 15, "when": [{"field": "doc_pages", "op": "lt", "value": 2}], "note": "文档页太少"}
+  ]
+}
